@@ -1,0 +1,3 @@
+module ascii_justify
+
+go 1.18
