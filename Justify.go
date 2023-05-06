@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-//************************************PRINT WITH ALIGN***************************
+// ************************************PRINT WITH ALIGN***************************
 func PrintAlign(s, align string, i int) {
 	width := Getwidth()
 	ascii := strings.Split(s, "\n")
@@ -29,8 +29,7 @@ func PrintAlign(s, align string, i int) {
 				space = strings.Repeat(" ", int(math.Ceil(float64(toalign/2))))
 				fmt.Print(AddSpace(space, ascii))
 			case "justify":
-				// fmt.Print(s)
-				JustifyContent(i,toalign)
+				JustifyContent(ascii, toalign)
 			}
 			// fmt.Println(len(space)*2+textWidth == width || len(space)*2+textWidth == width+1 || len(space)*2+textWidth == width-1)
 		} else {
@@ -45,7 +44,7 @@ func PrintAlign(s, align string, i int) {
 	}
 }
 
-//********************************** GET THE WIDTH OF THE TERMINAL ************************************
+// ********************************** GET THE WIDTH OF THE TERMINAL ************************************
 func Getwidth() int {
 	cmd := exec.Command("stty", "size")
 	cmd.Stdin = os.Stdin
@@ -56,7 +55,7 @@ func Getwidth() int {
 	return width
 }
 
-//*********************************THIS FUNCTION ADD THE NUMBER OF SPACE FOR ALIGN THE TEXT*************
+// *********************************THIS FUNCTION ADD THE NUMBER OF SPACE FOR ALIGN THE TEXT*************
 func AddSpace(space string, ascii []string) string {
 
 	for i := 0; i < len(ascii); i++ {
@@ -68,7 +67,7 @@ func AddSpace(space string, ascii []string) string {
 	return strings.Join(ascii, "\n")
 }
 
-//***********************************GET MAX LEN OF THE WORD ******************************************
+// ***********************************GET MAX LEN OF THE WORD ******************************************
 func Getmaxlen(s []string) int {
 	max := len(s[0])
 	for _, v := range s[1:] {
@@ -79,7 +78,7 @@ func Getmaxlen(s []string) int {
 	return max
 }
 
-//**************************************** THE SAME OF GetStrAscii BUT IT A TABLE OF STRING*************
+// **************************************** THE SAME OF GetStrAscii BUT IT A TABLE OF STRING*************
 func GetStrAsciiTab(ascii [][][]string) []string {
 	tab := []string{}
 	for _, v := range ascii {
@@ -103,25 +102,79 @@ func GetStrAsciiTab(ascii [][][]string) []string {
 
 }
 
-//****************************************SPECIAL FOR JUSTIFY THE CONTENT****************************
-func JustifyContent( i ,v int) {
-	_str:= os.Args[2]
-	str:=strings.Split(_str,`\n`)[i]
-	tab:=strings.Split(str," ")
-	nbrspace:=len(tab)-1
-	if nbrspace>0{
-		spacetoddaad:=int(math.Ceil(float64((v/(6*nbrspace)))))
-		fmt.Println(spacetoddaad)
-		_space:= strings.Repeat(" ", spacetoddaad)
-		fmt.Println(v)
-		str:=strings.Join(tab,_space)
-		Resolve(str,os.Args[3],"")
-	}else{
-		Resolve(str,os.Args[3],"")
-	}
+// ****************************************SPECIAL FOR JUSTIFY THE CONTENT****************************
+func JustifyContent(ascii []string, v int) {
+	fmt.Println(v)
+	tab := []int{0}
+	tab = Findind(tab, ascii[3], 0)
+	fmt.Println()
+	tanshd:=TabAsci(ascii,tab)
+	fmt.Println(tanshd[0][2])
+	JoinAsci(tanshd,6)
+	strings.Join(ascii, "\n")
+	// fmt.Println(s)
+	// fmt.Println(ss)
+
 }
 
 //************************************ RESOLVE FOR THE JUSTIFY **************************************
-func ResolveJust(){
+func TabAsci(ascii []string, index []int) [][]string{
+	tab:=[][]string{}
+	for _, v := range ascii {
+		if v!=""{
+			i:=0
+			tabb:=[]string{}
+			for _, y := range index {
+				if i<len(v){
+					tabb = append(tabb, v[i:]+v[:y])
+					i=i+6+y
+				}
+			}
+			tab=append(tab, tabb)
+		}
+	}
+	return tab
+}
 
+func Findind(tab []int, s string, y int) []int {
+	if y >= len(s) {
+		return tab
+	}
+	i := strings.Index(s[y:], "      ")
+	if i < 0 {
+		return tab
+	} else {
+		y += i
+		tab = append(tab, y)
+		y += 6
+		return Findind(tab, s, y)
+	}
+}
+
+func JoinAsci(ascittabb [][]string, v int) string{
+	for i := 0; i < 8; i++ {
+		y:=v
+		for y>0{
+			for j := 0; j < len(ascittabb[i]); j++ {
+				if ascittabb[i][j]!=""{
+					if y==0{
+						break
+					}
+					ascittabb[i][j]=ascittabb[i][j]+"  "
+					y-=2
+					if j==len(ascittabb)-1{
+						fmt.Println(ascittabb[i][j])
+					}else{
+						fmt.Print(ascittabb[i][j])
+					}
+				}
+			}
+		}
+	}
+	tabs:=[]string{}
+	for _, v := range ascittabb {
+		tabs = append(tabs, strings.Join(v,"      "))
+		
+	}
+	return strings.Join(tabs,"\n")
 }
