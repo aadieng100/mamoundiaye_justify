@@ -104,36 +104,31 @@ func GetStrAsciiTab(ascii [][][]string) []string {
 
 // ****************************************SPECIAL FOR JUSTIFY THE CONTENT****************************
 func JustifyContent(ascii []string, v int) {
-	fmt.Println(v)
-	tab := []int{0}
+	tab := []int{}
 	tab = Findind(tab, ascii[3], 0)
-	fmt.Println()
-	tanshd:=TabAsci(ascii,tab)
-	fmt.Println(tanshd[0][2])
-	JoinAsci(tanshd,6)
-	strings.Join(ascii, "\n")
-	// fmt.Println(s)
-	// fmt.Println(ss)
 
-}
-
-//************************************ RESOLVE FOR THE JUSTIFY **************************************
-func TabAsci(ascii []string, index []int) [][]string{
-	tab:=[][]string{}
-	for _, v := range ascii {
-		if v!=""{
-			i:=0
-			tabb:=[]string{}
-			for _, y := range index {
-				if i<len(v){
-					tabb = append(tabb, v[i:]+v[:y])
-					i=i+6+y
+	if len(tab)>0{
+		for i := 0; i < len(ascii); i++ {
+			if ascii[i]!=""{
+				y:=v
+				z:=2
+				for y>0{
+					for j := 0; j < len(tab); j++ {
+						if y<=0{
+							break
+						}
+						// fmt.Println(x)
+						ascii[i]=ascii[i][:tab[j]+z*j]+" " +ascii[i][tab[j]+z*j:]
+						y--
+					}
+					z++
 				}
 			}
-			tab=append(tab, tabb)
 		}
 	}
-	return tab
+	s := strings.Join(ascii, "\n")
+	fmt.Println(s)
+
 }
 
 func Findind(tab []int, s string, y int) []int {
@@ -145,36 +140,11 @@ func Findind(tab []int, s string, y int) []int {
 		return tab
 	} else {
 		y += i
-		tab = append(tab, y)
+
+		if y>0&& i >= 6 && s[i-6:]+s[:i] != "       " && y+8<len(s){
+			tab = append(tab, y)
+		}
 		y += 6
 		return Findind(tab, s, y)
 	}
-}
-
-func JoinAsci(ascittabb [][]string, v int) string{
-	for i := 0; i < 8; i++ {
-		y:=v
-		for y>0{
-			for j := 0; j < len(ascittabb[i]); j++ {
-				if ascittabb[i][j]!=""{
-					if y==0{
-						break
-					}
-					ascittabb[i][j]=ascittabb[i][j]+"  "
-					y-=2
-					if j==len(ascittabb)-1{
-						fmt.Println(ascittabb[i][j])
-					}else{
-						fmt.Print(ascittabb[i][j])
-					}
-				}
-			}
-		}
-	}
-	tabs:=[]string{}
-	for _, v := range ascittabb {
-		tabs = append(tabs, strings.Join(v,"      "))
-		
-	}
-	return strings.Join(tabs,"\n")
 }
